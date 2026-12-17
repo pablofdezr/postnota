@@ -10,6 +10,8 @@ use std::hash::{DefaultHasher, Hash, Hasher};
 
 const PAGE: &str = include_str!("../static/index.html");
 const APP: &str = include_str!("../static/app.js");
+/// `no-transform`: so that Cloudflare does not add its analytics to a page where secrets are written.
+const PAGE_CACHE: &str = "no-cache, no-transform";
 const FOREVER: &str = "public, max-age=31536000, immutable";
 
 const JS: &str = "text/javascript; charset=utf-8";
@@ -87,7 +89,7 @@ pub(crate) fn routes() -> Router {
         r = r.route(
             path,
             get(move || async move {
-                let mut res = ([(header::CACHE_CONTROL, "no-cache")], Html(page)).into_response();
+                let mut res = ([(header::CACHE_CONTROL, PAGE_CACHE)], Html(page)).into_response();
                 if path != "/" {
                     res.headers_mut().insert(
                         HeaderName::from_static("x-robots-tag"),

@@ -141,7 +141,10 @@ assert.equal(await eve.run(`return $("opened-text").textContent`), secret);
 await eve.shot("pn-answer");
 
 for (const p of [ana, luis, eve]) {
-  assert.deepEqual(p.problems, []);
+  // Cloudflare adds scripts of its own to the page. They must not run: the policy blocks them.
+  const ours = p.problems.filter((x) => !/^(Loading the script 'https:\/\/static\.cloudflareinsights|Executing inline script)/.test(x));
+  console.log(`${p.problems.length - ours.length} scripts of others, blocked`);
+  assert.deepEqual(ours, []);
   await p.close();
 }
 console.log("all good");

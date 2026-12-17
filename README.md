@@ -75,7 +75,8 @@ Seeing the link that you send is not enough to read the answer.
 - **Whoever gets the link first.** It is the secret. If someone else opens it, the other person will
   see that it was read and when, but it was read.
 - **The server lying to you.** The page that encrypts comes from it. A server that has been taken over
-  could send a page that copies the key. Running your own only changes who you trust.
+  could send a page that copies the key, and so could Cloudflare, which is in front of
+  postnota.pablofr.com. Running your own only changes who you trust.
 - **The reader**, who can copy the text.
 - **Being seen using it.** The server knows when a note was created and opened, from which address,
   and its size rounded up to 1 KiB.
