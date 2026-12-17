@@ -17,7 +17,7 @@ const FOREVER: &str = "public, max-age=31536000, immutable";
 const JS: &str = "text/javascript; charset=utf-8";
 const SVG: &str = "image/svg+xml";
 const FONT: &str = "font/woff2";
-const ASSETS: [(&str, &str, &[u8]); 8] = [
+const ASSETS: [(&str, &str, &[u8]); 9] = [
     (
         "/style.css",
         "text/css; charset=utf-8",
@@ -38,6 +38,11 @@ const ASSETS: [(&str, &str, &[u8]); 8] = [
         "/geist-mono.woff2",
         FONT,
         include_bytes!("../static/geist-mono.woff2"),
+    ),
+    (
+        "/chevron-down.svg",
+        SVG,
+        include_bytes!("../static/chevron-down.svg"),
     ),
     ("/icon.svg", SVG, include_bytes!("../static/icon.svg")),
     ("/logo.svg", SVG, include_bytes!("../static/logo.svg")),

@@ -75,6 +75,8 @@ textarea, input, select {
 }
 textarea { min-height: 136px; resize: vertical; }
 input, select { height: 44px; padding: 0 12px; }
+/* The browser draws its own arrow against the edge. This one keeps the margin of the text. */
+select { appearance: none; padding-right: 36px; background-image: url("/chevron-down.svg"); background-repeat: no-repeat; background-position: right 12px center; background-size: 16px; cursor: pointer; }
 textarea:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--fg); outline-offset: 1px; }
 .actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
 button {
