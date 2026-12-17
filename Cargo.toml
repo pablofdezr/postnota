@@ -1,0 +1,38 @@
+[package]
+name = "postnota"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.90"
+description = "Notes that can be read once, encrypted in the browser"
+license = "MIT OR Apache-2.0"
+readme = "README.md"
+publish = false
+
+[dependencies]
+axum = { version = "0.8", default-features = false, features = ["http1", "json", "tokio"] }
+base64ct = { version = "1.8", features = ["alloc"] }
+getrandom = "0.4"
+rusqlite = { version = "0.44", features = ["bundled"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.11"
+subtle = "2.6"
+tokio = { version = "1", features = ["macros", "net", "rt-multi-thread", "signal", "time"] }
+
+[dev-dependencies]
+postcifra = { git = "https://github.com/pablofdezr/postcifra", rev = "98868a003ad92f630e909341b6d05f56b262c640" }
+tempfile = "3"
+tower = { version = "0.5", features = ["util"] }
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+unwrap_used = "warn"
+expect_used = "warn"
+indexing_slicing = "warn"
+
+[profile.release]
+lto = "thin"
+strip = true

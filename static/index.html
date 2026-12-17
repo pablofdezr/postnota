@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>postnota: notes that can be read once</title>
+    <meta name="description" content="Send a password or a secret in a link that works once. Your browser encrypts it and the server never sees the key." />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="icon" href="/icon.svg?v={v}" type="image/svg+xml" />
+    <link rel="preload" href="/geist.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/style.css?v={v}" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>
+          <a href="/">
+            <picture>
+              <source srcset="/logo-dark.svg?v={v}" media="(prefers-color-scheme: dark)" />
+              <img src="/logo.svg?v={v}" width="232" height="41" alt="postnota" />
+            </picture>
+          </a>
+        </h1>
+        <p class="subtitle" data-t="subtitle">Notes that can be read once</p>
+      </header>
+      <noscript><p class="lead">postnota encrypts in your browser, so it needs JavaScript.</p></noscript>
+
+      <section id="home" hidden>
+        <div class="tabs" role="tablist">
+          <button type="button" role="tab" id="tab-send" aria-controls="send" data-t="tabSend">Send a note</button>
+          <button type="button" role="tab" id="tab-ask" aria-controls="ask" data-t="tabAsk">Ask for a secret</button>
+        </div>
+
+        <div id="send" role="tabpanel" aria-labelledby="tab-send">
+          <form id="send-form">
+            <label for="text" data-t="text">Your note</label>
+            <textarea id="text" maxlength="10000" spellcheck="false" autocomplete="off" required></textarea>
+            <div class="fields">
+              <div>
+                <label for="send-life" data-t="expires">It expires in</label>
+                <select id="send-life" class="life"></select>
+              </div>
+              <div>
+                <label for="pass" data-t="passOptional">Passphrase (optional)</label>
+                <input id="pass" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="200" />
+              </div>
+            </div>
+            <div class="actions"><button type="submit" data-t="create">Create the link</button></div>
+            <p id="send-result" class="result bad" role="alert"></p>
+          </form>
+          <div id="sent" hidden>
+            <h2 tabindex="-1" data-t="sentTitle">Your link is ready</h2>
+            <p class="note" data-t="sentNote">Send it to one person. The first time it is opened, the note is deleted, so do not open it to try it.</p>
+            <div class="copy"><input id="sent-link" readonly data-a="linkToSend" aria-label="Link to send" /><button type="button" data-copy="sent-link" data-t="copy">Copy</button></div>
+            <p id="sent-pass" class="note" data-t="sentPass" hidden>Tell them the passphrase some other way: by phone, for example. Not next to the link.</p>
+            <p class="note"><a id="sent-manage" data-t="sentManage">See if it has been read, or delete it</a></p>
+            <div class="actions"><button type="button" class="secondary again" data-t="another">Write another</button></div>
+          </div>
+        </div>
+
+        <div id="ask" role="tabpanel" aria-labelledby="tab-ask" hidden>
+          <form id="ask-form">
+            <p class="note" data-t="askNote">When you are the one who needs the password. You send a link, the other person writes the secret in it, and only you can open it. Whoever sees the link on the way cannot read the answer.</p>
+            <div class="fields">
+              <div>
+                <label for="ask-life" data-t="expires">It expires in</label>
+                <select id="ask-life" class="life"></select>
+              </div>
+            </div>
+            <div class="actions"><button type="submit" data-t="askCreate">Create the request</button></div>
+            <p id="ask-result" class="result bad" role="alert"></p>
+          </form>
+          <div id="asked" hidden>
+            <h2 tabindex="-1" data-t="askedOne">Send this link</h2>
+            <p class="note" data-t="askedOneNote">To the person who has the secret. It only lets them write.</p>
+            <div class="copy"><input id="ask-link" readonly data-a="linkToSend" aria-label="Link to send" /><button type="button" data-copy="ask-link" data-t="copy">Copy</button></div>
+            <h2 data-t="askedTwo">Keep this one for yourself</h2>
+            <p class="note" data-t="askedTwoNote">It is the only one that opens the answer. If you lose it, nobody can recover it.</p>
+            <div class="copy"><input id="read-link" readonly data-a="linkToKeep" aria-label="Link to keep" /><button type="button" data-copy="read-link" data-t="copy">Copy</button></div>
+            <p class="note"><a id="read-go" data-t="askedGo">Go to the page where the answer will arrive</a></p>
+            <div class="actions"><button type="button" class="secondary again" data-t="askAnother">Ask for another</button></div>
+          </div>
+        </div>
+
+        <h2 data-t="howTitle">How it works</h2>
+        <p class="note" data-t="how1">Your browser encrypts the note with AES-256-GCM before sending it. The key goes at the end of the link, after the #, and browsers never send that part to any server. Mine only receives bytes it cannot read.</p>
+        <p class="note" data-t="how2">Opening the link does not spend the note: the button does. That way the preview that WhatsApp or Slack make of a link does not destroy it.</p>
+        <p class="note"><span data-t="how3">When you ask for a secret, the answer is encrypted for a key that your browser has just created, with X25519 and ML-KEM-1024 at the same time. It is the format of</span> <a href="https://postcifra.pablofr.com">postcifra</a><span data-t="how3b">, designed to resist quantum computers.</span></p>
+
+        <h2 data-t="limitsTitle">What it cannot do</h2>
+        <ul class="note">
+          <li data-t="limit1">Whoever has the link of a note can open it. If someone else gets there first, the other person will see that it was already read, and when.</li>
+          <li data-t="limit2">It does not stop the reader from copying the text or taking a photo.</li>
+          <li data-t="limit3">The page that encrypts comes from my server, so you have to trust that it is the published one. The code is open, but nobody independent has audited it.</li>
+        </ul>
+      </section>
+
+      <section id="view" hidden>
+        <h2 id="view-title" tabindex="-1"></h2>
+        <p id="view-note" class="note"></p>
+        <form id="open-form" hidden>
+          <div id="open-pass" hidden>
+            <label for="open-passphrase" data-t="pass">Passphrase</label>
+            <input id="open-passphrase" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="200" />
+          </div>
+          <div class="actions"><button type="submit" data-t="open">Open the note</button></div>
+        </form>
+        <form id="reply-form" hidden>
+          <label for="reply" data-t="reply">The secret</label>
+          <textarea id="reply" maxlength="10000" spellcheck="false" autocomplete="off" required></textarea>
+          <div class="actions"><button type="submit" data-t="send">Encrypt and send</button></div>
+        </form>
+        <div id="opened" hidden>
+          <pre id="opened-text" tabindex="0"></pre>
+          <div class="actions"><button type="button" data-copy="opened-text" data-t="copyText">Copy the text</button></div>
+        </div>
+        <div id="manage" class="actions" hidden>
+          <button type="button" id="delete" class="secondary" data-t="delete">Delete it now</button>
+        </div>
+        <p id="view-result" class="result" role="status"></p>
+        <p id="view-home" class="note" hidden><a href="/" data-t="home">Write a note</a></p>
+      </section>
+
+      <footer class="links">
+        <a href="https://github.com/pablofdezr/postnota" data-t="code">Code</a>
+        <a href="https://postcifra.pablofr.com">postcifra</a>
+        <a href="https://www.pablofr.com">pablofr.com</a>
+      </footer>
+    </main>
+    <script type="module" src="/app.js?v={v}"></script>
+  </body>
+</html>

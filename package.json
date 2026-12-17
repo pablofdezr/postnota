@@ -1,0 +1,16 @@
+{
+  "name": "postnota",
+  "private": true,
+  "type": "module",
+  "license": "MIT OR Apache-2.0",
+  "scripts": {
+    "build": "esbuild js/postcifra.js --bundle --format=esm --minify --target=es2022 --legal-comments=inline --outfile=static/postcifra.js",
+    "test": "node --test tests/js/*.test.js"
+  },
+  "devDependencies": {
+    "@noble/curves": "2.5.0",
+    "@noble/hashes": "2.5.0",
+    "@noble/post-quantum": "0.8.0",
+    "esbuild": "0.28.2"
+  }
+}

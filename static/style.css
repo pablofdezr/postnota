@@ -1,0 +1,126 @@
+@font-face {
+  font-family: Geist;
+  src: url(/geist.woff2) format("woff2");
+  font-weight: 400 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist Mono";
+  src: url(/geist-mono.woff2) format("woff2");
+  font-display: swap;
+}
+:root {
+  color-scheme: light dark;
+  --bg: #fcfcfc;
+  --fg: #262626;
+  --muted: #525252;
+  --faint: #737373;
+  --line: #e5e5e5;
+  --card: rgb(255 255 255 / 60%);
+  --btn-bg: #262626;
+  --btn-fg: #fafafa;
+  --btn-hover: #404040;
+  --bad: #b91c1c;
+  --mono: "Geist Mono", ui-monospace, SF Mono, Menlo, monospace;
+  font-family: Geist, system-ui, -apple-system, Segoe UI, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0a0a0a;
+    --fg: #fff;
+    --muted: #d4d4d4;
+    --faint: #a3a3a3;
+    --line: #262626;
+    --card: #171717;
+    --btn-bg: #f5f5f5;
+    --btn-fg: #0a0a0a;
+    --btn-hover: #d4d4d4;
+    --bad: #f87171;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--fg);
+  font-size: 16px;
+  line-height: 1.5;
+}
+main { max-width: 42rem; margin: 0 auto; padding: 64px 16px; }
+header { margin-bottom: 24px; }
+h1 { margin: 0 0 20px; line-height: 0; }
+h1 a { display: inline-block; border-radius: 4px; }
+h1 img { height: auto; }
+.subtitle { margin: 0; color: var(--muted); font-weight: 500; }
+.lead, .text { margin: 0 0 16px; color: var(--muted); line-height: 1.625; text-wrap: pretty; }
+.lead { margin-bottom: 32px; }
+h2 { margin: 56px 0 8px; font-size: 16px; font-weight: 550; text-wrap: balance; }
+.note { margin: 0 0 12px; color: var(--muted); font-size: 15px; line-height: 1.625; text-wrap: pretty; }
+label { display: block; margin-bottom: 6px; color: var(--muted); font-size: 15px; }
+pre, textarea, input, select {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+}
+textarea, input, select {
+  display: block;
+  width: 100%;
+  padding: 12px 16px;
+  color: var(--fg);
+  /* 16px: below that, iOS zooms the page when the field is focused. */
+  font: 400 16px/1.5 Geist, system-ui, sans-serif;
+}
+textarea { min-height: 136px; resize: vertical; }
+input, select { height: 44px; padding: 0 12px; }
+textarea:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--fg); outline-offset: 1px; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+button {
+  height: 40px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font: 500 14px/1 Geist, system-ui, sans-serif;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+button:hover:not(:disabled) { background: var(--btn-hover); }
+button:active:not(:disabled) { transform: scale(0.98); }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+button:disabled { opacity: 0.4; cursor: default; }
+button.secondary { border: 1px solid var(--line); background: var(--card); color: var(--fg); }
+button.secondary:hover:not(:disabled) { background: var(--line); }
+.result { min-height: 1.5em; margin: 0 0 12px; color: var(--faint); font-size: 14px; overflow-wrap: anywhere; white-space: pre-wrap; }
+.result.bad { color: var(--bad); }
+code, pre { font: 400 13px/1.6 var(--mono); }
+pre { margin: 0; padding: 12px 16px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 15px; }
+form .note, section > h2:first-child { margin-top: 0; }
+h2:focus { outline: none; }
+ul.note { padding-left: 20px; }
+ul.note li + li { margin-top: 8px; }
+.fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 12px; }
+#ask .fields { grid-template-columns: minmax(200px, 50%); }
+.tabs { display: inline-flex; gap: 4px; margin-bottom: 20px; padding: 4px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+.tabs button { background: transparent; color: var(--muted); }
+.tabs button:hover:not(:disabled) { background: transparent; color: var(--fg); }
+.tabs button[aria-selected="true"], .tabs button[aria-selected="true"]:hover { background: var(--btn-bg); color: var(--btn-fg); }
+#sent h2:first-child, #asked h2:first-child { margin-top: 8px; }
+.copy { display: flex; gap: 8px; margin-bottom: 12px; }
+.copy input { flex: 1; min-width: 0; font: 400 13px/1.5 var(--mono); text-overflow: ellipsis; }
+.copy button { height: 44px; min-width: 88px; }
+.links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 56px; font-size: 14px; }
+.links a, .note a { color: var(--muted); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 2px; }
+.links a:hover, .note a:hover { text-decoration-color: var(--faint); }
+@media (max-width: 480px) {
+  /* 16px: below that, iOS zooms the page when a field is focused. */
+  .copy input { font-size: 16px; }
+  main { padding-top: 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  button { transition: none; }
+  button:active:not(:disabled) { transform: none; }
+}
